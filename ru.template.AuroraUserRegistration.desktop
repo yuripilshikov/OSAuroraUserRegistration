@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=ru.template.AuroraUserRegistration
+Exec=/usr/bin/ru.template.AuroraUserRegistration
+Name=UserLogin
+Name[ru]=Регистрация
+
+[X-Application]
+Permissions=
+OrganizationName=ru.template
+ApplicationName=AuroraUserRegistration
+ExecDBus=/usr/bin/ru.template.AuroraUserRegistration
