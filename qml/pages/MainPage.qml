@@ -22,48 +22,64 @@ Page {
 
         anchors.centerIn: parent
 
-        TextField {
-            id: txtPhone
-            label: "Input phone"
-            placeholderText: "+7(123)321-3221"
+        // Row {
+        //     Icon {
+        //         id: icoPhone
+        //         source: "image://theme/icon-m-answer?" + Theme.highlightColor
+        //         //width: Theme.iconSizeMedium
+        //     }
+            TextField {
+                id: txtPhone
+                label: "Input phone"
+                placeholderText: "+71233213221"
 
-            // А жаль -- такое удобное поле было!
-            //inputMask: "+9(999)999-99-99"
+                //property var regExp: new RegExp(/^\+[0-9]{11}$/)
+                //acceptableInput: regExp.test(text)
 
-            //property var regExp: new RegExp(/^\+[0-9]{11}$/)
-            //acceptableInput: regExp.test(text)
+                validator: RegExpValidator {
+                    regExp: /^\+[0-9]{11}$/
+                }
 
-            validator: RegExpValidator {
-                regExp: /^\+[0-9]{11}$/
+                inputMethodHints: Qt.ImhFormattedNumbersOnly
+                EnterKey.enabled: !errorHighlight
+                EnterKey.iconSource: "image://theme/icon-m-enter-next"
+                EnterKey.onClicked: txtLogin.focus = true
+
+                // ДЛЯ ОТЛАДКИ
+                text: "+79523890885"
             }
+        //}
 
-            inputMethodHints: Qt.ImhFormattedNumbersOnly
-            EnterKey.enabled: !errorHighlight
-            EnterKey.iconSource: "image://theme/icon-m-enter-next"
-            EnterKey.onClicked: txtLogin.focus = true
+        // Row {
+        //     Icon {
+        //         id: icoLogin
+        //         source: "image://theme/icon-m-contact?" + Theme.highlightColor
+        //         //width: Theme.iconSizeMedium
+        //     }
+            TextField {
+                id: txtLogin
+                label: "Input login"
+                placeholderText: "Login"
+                inputMethodHints: Qt.ImhNoPredictiveText
+                EnterKey.enabled: !errorHighlight
 
-            // ДЛЯ ОТЛАДКИ
-            //text: "+79523890885"
-        }
+                validator: RegExpValidator {
+                    regExp: /^[a-zA-Z0-9]+$/
+                }
 
-        TextField {
-            id: txtLogin
-            label: "Input login"
-            placeholderText: "Login"
-            inputMethodHints: Qt.ImhNoPredictiveText
-            EnterKey.enabled: !errorHighlight
+                EnterKey.onClicked: {
+                    // переход на страницу логина
+                    if(txtPhone.text.length > 0 && txtLogin.text.length > 0 && !txtPhone.errorHighlight && !txtLogin.errorHighlight){
+                        pageStack.push(Qt.resolvedUrl("AccountPage.qml"), { "login": txtLogin.text, "phone": txtPhone.text })
+                    }
+                    else {
+                        pageStack.push(Qt.resolvedUrl("ErrorMessageDialog.qml"))
+                    }
+                }
 
-            validator: RegExpValidator {
-                regExp: /^[a-zA-Z0-9]+$/
+                // ДЛЯ ОТЛАДКИ
+                text: "Yuri"
             }
-
-            EnterKey.onClicked: {
-                // переход на страницу логина
-                pageStack.push(Qt.resolvedUrl("AccountPage.qml"), { "login": txtLogin.text, "phone": txtPhone.text })
-            }
-
-            // ДЛЯ ОТЛАДКИ
-            //text: "Yuri"
-        }
+        //}
     }
 }

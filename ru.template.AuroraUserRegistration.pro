@@ -12,6 +12,8 @@ HEADERS += \
 
 DISTFILES += \
     qml/pages/AccountPage.qml \
+    qml/pages/ErrorMessageDialog.qml \
+    qml/pages/ResultsPage.qml \
     rpm/ru.template.AuroraUserRegistration.spec \
 
 AURORAAPP_ICONS = 86x86 108x108 128x128 172x172

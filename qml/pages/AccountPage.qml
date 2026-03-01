@@ -13,18 +13,10 @@ Page {
     SilicaFlickable {
         id: flickable
         anchors.fill: parent
-        /*anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        anchors.horizontalCenter: parent.horizontalCenter
-        width: parent.width - 2 * Theme.horizontalPageMargin*/
-
         contentWidth: column.width; contentHeight: column.height
 
         Column {
             id: column
-            //anchors.centerIn: parent
-            //width: flickable.width - 2 * Theme.horizontalPageMargin
-
             width: flickable.width
             spacing: Theme.paddingLarge
 
@@ -35,11 +27,14 @@ Page {
             }
 
             Label {
-                width: parent.width
+                anchors.left: parent.left
+                anchors.leftMargin: Theme.horizontalPageMargin
                 text: "Добро пожаловать, " + login + "!"
             }
 
             Label {
+                anchors.left: parent.left
+                anchors.leftMargin: Theme.horizontalPageMargin
                 text: "Телефон: " + phone
 
             }
@@ -52,6 +47,9 @@ Page {
                 EnterKey.enabled: !errorHighlight
                 EnterKey.iconSource: "image://theme/icon-m-enter-next"
                 EnterKey.onClicked: txtName.focus = true
+
+                // ДЛЯ ОТЛАДКИ
+                //text: "Фамилия"
             }
 
             TextField {
@@ -62,6 +60,9 @@ Page {
                 EnterKey.enabled: !errorHighlight
                 EnterKey.iconSource: "image://theme/icon-m-enter-next"
                 EnterKey.onClicked: txtPatronymic.focus = true
+
+                // ДЛЯ ОТЛАДКИ
+                //text: "Имя"
             }
 
             TextField {
@@ -71,6 +72,9 @@ Page {
                 // не все его указывают, так что проверка отключена
                 EnterKey.iconSource: "image://theme/icon-m-enter-next"
                 EnterKey.onClicked: txtEmail.focus = true
+
+                // ДЛЯ ОТЛАДКИ
+                //text: "Отчество"
             }
 
             TextField {
@@ -85,7 +89,6 @@ Page {
                 }
                 EnterKey.iconSource: "image://theme/icon-m-enter-next"
                 EnterKey.onClicked: agreePersonalData.focus = true
-
 
                 // ДЛЯ ОТЛАДКИ
                 //text: "info@info.int"
@@ -130,8 +133,10 @@ Page {
             }
 
             Label {
+                anchors.left: parent.left
+                anchors.leftMargin: Theme.horizontalPageMargin
                 text: "Интересы"
-                //font.pixelSize: Theme.itemSizeMedium
+                font.pixelSize: Theme.itemSizeSmall
             }
 
             ComboBox {
@@ -202,6 +207,34 @@ Page {
 
                 // ДЛЯ ОТЛАДКИ
                 //text: "Текстовая метка Screen brightness: отображается рядом со значением automatic. При нажатии на текстовой метке или значении появляется меню, описанное в свойстве menu. При этом выбранный пункт меню подсвечивается. При нажатии на пункт меню само меню закрывается, а значение свойства value будет заменено на выбранный пункт меню."
+            }
+
+            Button {
+
+                width: parent.width
+                text: "Посмотреть результат"
+
+                onClicked: {
+                    console.log(comboDirection.value)
+
+                    //Возможно, этот момент переделаю
+                    pageStack.push(Qt.resolvedUrl("ResultsPage.qml"), { "login": login
+                                       , "phone": phone
+                                       , "surname" : txtSurname.text
+                                       , "name" : txtName.text
+                                       , "patronymic": txtPatronymic.text
+                                       , "email": txtEmail.text
+                                       , "direction": comboDirection.value
+                                       , "graduate": comboGraduate.value
+                                       , "literature": comboLiterature.value
+                                       , "music": comboMusic.value
+                                       , "pe": comboPE.value
+                                       , "coffee": coffeePerDay.count
+                                       , "book": txtFavoriteBook.text
+                                       , "movie": txtFavoriteMovie.text
+                                       , "about": txtAbout.text
+                                   })
+                }
             }
         }
         VerticalScrollDecorator { }
